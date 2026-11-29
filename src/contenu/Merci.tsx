@@ -79,7 +79,7 @@ export default function Merci({ lang }: { lang: Langue }) {
 
           <h2 style={{ fontSize: 17, marginTop: 40, marginBottom: 8 }}>{t.meDebutT}</h2>
           <ol style={{ lineHeight: 1.9, paddingLeft: 20, opacity: 0.85 }}>
-            <li>{t.meDebut1} <a href="https://devia-iota.vercel.app">devia-iota.vercel.app</a></li>
+            <li>{t.meDebut1} <a href="https://app.devia-site.fr">app.devia-site.fr</a></li>
             <li>{t.meDebut2}</li>
             <li>{t.meDebut3}</li>
           </ol>

@@ -14,7 +14,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.supabase.co",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co https://api.stripe.com https://devia-iota.vercel.app",
+  "connect-src 'self' https://*.supabase.co https://api.stripe.com https://devia-iota.vercel.app https://app.devia-site.fr",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self' https://checkout.stripe.com",

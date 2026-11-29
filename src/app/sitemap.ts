@@ -5,7 +5,7 @@ import { GUIDES } from "../contenu/FormationDevia";
 // Plan du site, en francais et en anglais. Chaque adresse declare sa jumelle dans
 // l autre langue (hreflang) : les moteurs servent la bonne version selon le visiteur
 // au lieu de considerer les deux pages comme des doublons.
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://devia-site.vercel.app";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://devia-site.fr";
 
 const PAGES = [
   "/",

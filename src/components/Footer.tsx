@@ -37,7 +37,7 @@ export default function Footer() {
             <li><Link href={L("/apprentissage")} className="hover:text-white transition-colors">{n.apprentissage}</Link></li>
             <li><Link href={L("/actualite")} className="hover:text-white transition-colors">{n.actualite}</Link></li>
             <li><Link href={L("/tarifs")} className="hover:text-white transition-colors">{n.tarifs}</Link></li>
-            <li><a href="https://devia-iota.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{n.connexion}</a></li>
+            <li><a href="https://app.devia-site.fr" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{n.connexion}</a></li>
           </ul>
         </div>
 

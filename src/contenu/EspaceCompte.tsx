@@ -19,7 +19,7 @@ type Licence = {
   stripe_customer_id: string | null;
 };
 
-const URL_LOGICIEL = "https://devia-iota.vercel.app";
+const URL_LOGICIEL = "https://app.devia-site.fr";
 
 export default function EspaceCompte({ lang, achatOuvert }: { lang: Langue; achatOuvert: boolean }) {
   const t = dico(lang).compte;

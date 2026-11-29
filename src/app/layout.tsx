@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import SiteTracker from "@/components/SiteTracker";
 import { Suspense } from "react";
 
-// Meme source que sitemap.ts et robots.ts : le jour ou devia.fr est branche, la
-// variable suffit et les apercus de partage suivent.
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://devia-site.vercel.app";
+// Meme source que sitemap.ts et robots.ts : devia-site.fr depuis le 29/11. Pour changer
+// encore de domaine, NEXT_PUBLIC_SITE_URL sur Vercel suffit, les apercus de partage suivent.
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://devia-site.fr";
 const TITRE = "DEVIA - Logiciel professionnel de devis charpente";
 const DESC = "Générez vos devis charpente en quelques minutes grâce à l'IA. Visualisation 3D, calculs Eurocode 5, export PDF. L'alternative moderne aux logiciels traditionnels.";
 
