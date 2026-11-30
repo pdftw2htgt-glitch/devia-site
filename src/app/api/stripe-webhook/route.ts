@@ -31,6 +31,32 @@ function statutDevia(s: string): string | null {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// Numero de version "1.2.0" -> [1, 2, 0], compare nombre par nombre (1.10.0 apres 1.9.0,
+// comme public.version_num dans Supabase).
+function versionNum(v: string | null | undefined): number[] {
+  const morceaux = String(v || "").replace(/[^0-9.]/g, "").split(".").filter((x) => x.length > 0);
+  return morceaux.length > 0 ? morceaux.map((x) => parseInt(x, 10)) : [0];
+}
+function versionPlusRecente(a: string, b: string): boolean {
+  const x = versionNum(a);
+  const y = versionNum(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const p = i < x.length ? x[i] : -1;
+    const q = i < y.length ? y[i] : -1;
+    if (p > q) return true;
+    if (p < q) return false;
+  }
+  return false;
+}
+
+// Derniere version publiee de DEVIA (app_versions.is_current), sinon la valeur de repli.
+async function versionCourante(sb: SupabaseClient, repli: string): Promise<string> {
+  const r = await sb.from("app_versions").select("version").eq("is_current", true).limit(1).maybeSingle();
+  if (r.error === null && r.data && typeof r.data.version === "string" && r.data.version.length > 0) return r.data.version;
+  console.error("[DEVIA] version publiee illisible (app_versions), repli sur '" + repli + "'");
+  return repli;
+}
+
 // Reporte l etat d un abonnement de maintenance sur la ou les licences qu il couvre :
 // celles qui portent deja son identifiant (une equipe en formule personnalisee peut en
 // avoir plusieurs), sinon celle du compte qui l a souscrit (metadonnee user_id).
@@ -38,15 +64,16 @@ async function majMaintenance(sb: SupabaseClient, sub: Stripe.Subscription): Pro
   const statut = statutDevia(sub.status);
   if (statut === null) return "statut " + sub.status + " ignore";
   const idClient = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
-  let lics = await sb.from("licenses").select("id, subscription_expires_at").eq("stripe_subscription_id", sub.id);
+  let lics = await sb.from("licenses").select("id, subscription_expires_at, subscription_status, max_version").eq("stripe_subscription_id", sub.id);
   if ((lics.error === null && lics.data && lics.data.length > 0) === false) {
     const idCompte = sub.metadata ? sub.metadata.user_id : undefined;
     if ((typeof idCompte === "string" && UUID.test(idCompte)) === false) return "aucune licence pour cet abonnement";
-    lics = await sb.from("licenses").select("id, subscription_expires_at").eq("user_id", idCompte);
+    lics = await sb.from("licenses").select("id, subscription_expires_at, subscription_status, max_version").eq("user_id", idCompte);
   }
   if (lics.error || lics.data === null || lics.data.length === 0) return "aucune licence trouvee";
   const article = sub.items && sub.items.data.length > 0 ? sub.items.data[0] : null;
   const finPeriode = article ? article.current_period_end : 0;
+  const versionPubliee = await versionCourante(sb, "");
   let n = 0;
   for (const lic of lics.data) {
     const maj: Record<string, string | null> = {
@@ -62,6 +89,13 @@ async function majMaintenance(sb: SupabaseClient, sub: Stripe.Subscription): Pro
     if (statut === "active" && lic.subscription_expires_at && finPeriode > 0) {
       const nouvelle = new Date((finPeriode + 7 * 24 * 3600) * 1000);
       if (nouvelle.getTime() > new Date(lic.subscription_expires_at).getTime()) maj.subscription_expires_at = nouvelle.toISOString();
+    }
+    // VERSION ACQUISE (Mathis, 30/11) : tant que la maintenance est payee, la licence suit la
+    // derniere version publiee ; quand elle s arrete, la licence garde la version atteinte,
+    // meme si le client n a pas rouvert DEVIA depuis sa publication.
+    const etaitPayee = lic.subscription_status === "active";
+    if ((statut === "active" || etaitPayee) && versionPubliee.length > 0 && versionPlusRecente(versionPubliee, String(lic.max_version || ""))) {
+      maj.max_version = versionPubliee;
     }
     const u = await sb.from("licenses").update(maj).eq("id", lic.id);
     if (u.error === null) n += 1;
@@ -150,8 +184,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ recu: true, license_key: dejaLa.data.license_key });
     }
 
-    // installed_version et max_version sont obligatoires et sans valeur par defaut :
-    // on les reprend sur la licence la plus recente, qui est forcement coherente.
+    // installed_version et max_version sont obligatoires et sans valeur par defaut. La licence
+    // la plus recente ne sert plus que de repli si app_versions est illisible.
     const modele = await sb
       .from("licenses")
       .select("installed_version, max_version, subscription_status, subscription_type")
@@ -164,8 +198,12 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "aucun modele de licence" }, { status: 500 });
     }
 
+    // VERSION ACHETEE (Mathis, 30/11) : la licence ouvre DEVIA a vie dans la version publiee
+    // le jour de l achat. Avant, elle recopiait la licence la plus recente : apres une licence
+    // d essai en 99.0.0, l acheteur aurait recu toutes les versions futures sans maintenance.
+    const versionAchat = await versionCourante(sb, String(ref.installed_version || "1.0.0"));
+
     const cle = genererCle();
-    const dansUnAn = new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString();
 
     // Le compte qui a paye (pose par /api/checkout). Si ce compte a deja une licence, la
     // nouvelle reste orpheline : sa cle s active a la main, comme avant.
@@ -182,14 +220,17 @@ export async function POST(req: Request) {
     const ligne = {
       license_key: cle,
       user_id: proprietaire,
-      installed_version: ref.installed_version,
-      max_version: ref.max_version,
+      installed_version: versionAchat,
+      max_version: versionAchat,
       // Un achat seul n ouvre aucun abonnement de maintenance. Avant, le statut etait recopie
       // sur la derniere licence creee : apres une licence d essai "active", un acheteur
       // aurait eu une maintenance qu il n a pas payee.
       subscription_status: "none",
       subscription_type: null,
-      subscription_expires_at: dansUnAn,
+      // Licence a vie (Mathis, 30/11) : sans echeance, elle n expire jamais (portail,
+      // passerelle IA et check_my_license traitent null comme "pas de fin"). La maintenance
+      // n en pose pas non plus : seules les licences d essai ont une date.
+      subscription_expires_at: null,
       stripe_purchase_id: session.id,
       stripe_customer_id: typeof session.customer === "string" ? session.customer : null,
     };
