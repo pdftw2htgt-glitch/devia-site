@@ -708,7 +708,7 @@
     "m0L4": "Immatriculé au Registre national des entreprises (RNE) le 30/10/2026, code APE 58.29C",
     "m0L5": "TVA non applicable, art. 293 B du CGI",
     "m0L6": "Directeur de la publication : Mathis Joveniaux",
-    "c4D2": "Remboursement : un paiement en double ou une erreur de facturation est remboursé sous 14 jours, sur simple demande à contact@devia.fr. L'achat de la licence n'est pas remboursable une fois la licence livrée. Annulation : l'abonnement de maintenance se résilie à tout moment, avec effet à la fin du mois en cours ; le mois commencé reste dû."
+    "c4D2": "Remboursement : un paiement en double ou une erreur de facturation est remboursé sous 14 jours, sur simple demande à contact@devia-site.fr. L'achat de la licence n'est pas remboursable une fois la licence livrée. Annulation : l'abonnement de maintenance se résilie à tout moment, avec effet à la fin du mois en cours ; le mois commencé reste dû."
   },
   "achat": {
     "acTitre": "DEVIA - licence",
@@ -835,10 +835,10 @@
   },
   "confidentialite": {
     "titre": "Politique de confidentialité",
-    "maj": "Dernière mise à jour : 22 novembre 2026",
+    "maj": "Dernière mise à jour : 30 novembre 2026",
     "intro": "Cette page explique quelles données DEVIA traite, pourquoi, combien de temps et avec qui. DEVIA est réservé aux professionnels, mais les informations qui vous identifient, comme votre adresse e-mail, restent des données personnelles.",
     "s0T": "Qui traite vos données",
-    "s0D": "Mathis Joveniaux EI, éditeur de DEVIA, 2164 route de Nancy, 74300 Nancy-sur-Cluses, France - SIRET 131 529 463 00013 - contact@devia.fr. Pour les données de vos propres clients que vous saisissez dans DEVIA (nom, adresse de chantier, plans), c'est vous qui êtes responsable du traitement et DEVIA agit comme votre sous-traitant (article 7 des CGU).",
+    "s0D": "Mathis Joveniaux EI, éditeur de DEVIA, 2164 route de Nancy, 74300 Nancy-sur-Cluses, France - SIRET 131 529 463 00013 - contact@devia-site.fr. Pour les données de vos propres clients que vous saisissez dans DEVIA (nom, adresse de chantier, plans), c'est vous qui êtes responsable du traitement et DEVIA agit comme votre sous-traitant (article 7 des CGU).",
     "s1T": "Ce que nous traitons, pourquoi, et combien de temps",
     "hD": "Données",
     "hP": "Pourquoi",
@@ -904,7 +904,7 @@
     "p4d": "Services publics français",
     "s2D": "Rien n'est vendu ni utilisé pour de la publicité.",
     "s3T": "Vos droits",
-    "s3D": "Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, leur limitation ou leur portabilité, et vous opposer à un traitement : par e-mail à contact@devia.fr ou par courrier à l'adresse ci-dessus. Nous répondons sous un mois. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).",
+    "s3D": "Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, leur limitation ou leur portabilité, et vous opposer à un traitement : par e-mail à contact@devia-site.fr ou par courrier à l'adresse ci-dessus. Nous répondons sous un mois. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).",
     "s4T": "Cookies et mesure d'audience",
     "s4D": "Le site ne dépose aucun cookie. Pour compter ses visites, il garde le temps de l'onglet un numéro tiré au hasard (stockage de session du navigateur), effacé à la fermeture de l'onglet, et note la page vue, le site d'où vous venez, l'éventuelle campagne (étiquettes « utm ») et le type d'appareil. DEVIA n'enregistre ni votre adresse IP, ni votre nom, ni votre e-mail, ne relie pas ces visites à votre compte, et ces statistiques anonymes ne servent qu'à DEVIA. Cette mesure suit les conditions de la CNIL pour être dispensée de consentement ; vous pouvez la refuser avec le bouton ci-dessous ou le lien « Ne pas mesurer mes visites » en bas de chaque page, et votre choix est gardé dans votre navigateur. Si votre navigateur envoie un signal « ne pas me suivre » (Global Privacy Control ou Do Not Track), rien n'est mesuré. Quand vous vous connectez, votre session est gardée dans votre navigateur (stockage local) : c'est indispensable pour rester connecté, et elle s'efface à la déconnexion. Le paiement se fait sur la page de Stripe, qui applique sa propre politique.",
     "s5T": "Sécurité",

@@ -19,7 +19,7 @@ export default function MentionsLegales({ lang }: { lang: Langue }) {
             {t.m0L4}<br />
             {t.m0L5}<br />
             {t.m0L6}<br />
-            Email : contact@devia.fr
+            Email : contact@devia-site.fr
           </p>
 
           <h2 className="text-xl font-semibold text-slate-900 mt-8">{t.m1T}</h2>

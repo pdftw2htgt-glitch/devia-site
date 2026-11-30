@@ -709,7 +709,7 @@
     "m0L4": "Registered in the French national business register (RNE) on 30/10/2026, APE code 58.29C",
     "m0L5": "VAT not applicable, article 293 B of the French General Tax Code",
     "m0L6": "Publication director: Mathis Joveniaux",
-    "c4D2": "Refunds: a duplicate payment or a billing error is refunded within 14 days, on request to contact@devia.fr. The licence purchase is not refundable once the licence has been delivered. Cancellation: the maintenance subscription can be cancelled at any time, with effect at the end of the current month; the month already started remains due."
+    "c4D2": "Refunds: a duplicate payment or a billing error is refunded within 14 days, on request to contact@devia-site.fr. The licence purchase is not refundable once the licence has been delivered. Cancellation: the maintenance subscription can be cancelled at any time, with effect at the end of the current month; the month already started remains due."
   },
   "achat": {
     "acTitre": "DEVIA - licence",
@@ -836,10 +836,10 @@
   },
   "confidentialite": {
     "titre": "Privacy Policy",
-    "maj": "Last updated: 22 November 2026",
+    "maj": "Last updated: 30 November 2026",
     "intro": "This page explains what data DEVIA processes, why, for how long and with whom. DEVIA is for professionals only, but information that identifies you, such as your email address, is still personal data.",
     "s0T": "Who processes your data",
-    "s0D": "Mathis Joveniaux EI, publisher of DEVIA, 2164 route de Nancy, 74300 Nancy-sur-Cluses, France - SIRET 131 529 463 00013 - contact@devia.fr. For your own customers' data that you enter in DEVIA (name, site address, drawings), you are the controller and DEVIA acts as your processor (article 7 of the terms of use).",
+    "s0D": "Mathis Joveniaux EI, publisher of DEVIA, 2164 route de Nancy, 74300 Nancy-sur-Cluses, France - SIRET 131 529 463 00013 - contact@devia-site.fr. For your own customers' data that you enter in DEVIA (name, site address, drawings), you are the controller and DEVIA acts as your processor (article 7 of the terms of use).",
     "s1T": "What we process, why, and for how long",
     "hD": "Data",
     "hP": "Why",
@@ -905,7 +905,7 @@
     "p4d": "French public services",
     "s2D": "Nothing is sold or used for advertising.",
     "s3T": "Your rights",
-    "s3D": "You can ask to access, correct, erase, restrict or port your data, and object to processing: by email to contact@devia.fr or by post to the address above. We reply within one month. You can also lodge a complaint with the CNIL, the French data protection authority (cnil.fr).",
+    "s3D": "You can ask to access, correct, erase, restrict or port your data, and object to processing: by email to contact@devia-site.fr or by post to the address above. We reply within one month. You can also lodge a complaint with the CNIL, the French data protection authority (cnil.fr).",
     "s4T": "Cookies and audience measurement",
     "s4D": "The website sets no cookies. To count its visits, it keeps a random number for the life of the tab (browser session storage), deleted when the tab closes, and records the page viewed, the site you came from, any campaign (“utm” tags) and the device type. DEVIA does not record your IP address, name or email, does not link these visits to your account, and these anonymous statistics are used by DEVIA only. This measurement follows the CNIL conditions for exemption from consent; you can refuse it with the button below or the “Don't measure my visits” link at the bottom of every page, and your choice is kept in your browser. If your browser sends a “do not track” signal (Global Privacy Control or Do Not Track), nothing is measured. When you sign in, your session is kept in your browser (local storage): this is needed to stay signed in, and it is cleared when you sign out. Payment takes place on Stripe's page, which applies its own policy.",
     "s5T": "Security",
