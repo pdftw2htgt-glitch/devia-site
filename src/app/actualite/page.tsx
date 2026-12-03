@@ -1,9 +1,7 @@
 import Actualite from "../../contenu/Actualite";
+import { metaPage } from "@/lib/meta";
 
-export const metadata = {
-  title: "Actualite - DEVIA",
-  description: "Les nouveautes du logiciel DEVIA : nouvelles fonctionnalites, ameliorations de calcul, evolutions de la 3D.",
-};
+export const metadata = metaPage("fr", "/actualite", "Actualité - DEVIA", "Les nouveautés du logiciel DEVIA : nouvelles fonctionnalités, améliorations de calcul, évolutions de la 3D.");
 
 export default function ActualitePage() {
   return <Actualite lang="fr" />;

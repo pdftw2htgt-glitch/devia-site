@@ -32,7 +32,16 @@ const ENTETES = [
 
 const nextConfig: NextConfig = {
   async headers() {
-    return [{ source: "/:chemin*", headers: ENTETES }];
+    return [
+      { source: "/:chemin*", headers: ENTETES },
+      // L ancienne adresse reste en service (le webhook Stripe y arrive encore) mais Google
+      // ne doit indexer que devia-site.fr : sinon il voit chaque page en double.
+      {
+        source: "/:chemin*",
+        has: [{ type: "host", value: "devia-site.vercel.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
   },
 };
 

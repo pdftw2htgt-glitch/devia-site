@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dico, lien, type Langue } from "../i18n";
+import { metaPage } from "@/lib/meta";
 
 // Liste de reference des 11 fiches. L ordre fixe la correspondance avec les cles
 // f0..f10 des dictionnaires : ne jamais reordonner, seulement ajouter a la fin.
@@ -24,7 +25,7 @@ export function metaFiche(lang: Langue, slug: string) {
   const i = FICHES.findIndex((x) => x.id === slug);
   if (i < 0) return { title: "Solutions - DEVIA" };
   const d = dico(lang);
-  return { title: d.nav[FICHES[i].eyebrow] + " - DEVIA", description: d.fiches["f" + i + "I"] };
+  return metaPage(lang, "/solutions/" + slug, d.nav[FICHES[i].eyebrow] + " - DEVIA", d.fiches["f" + i + "I"]);
 }
 
 export default function FicheSolution({ lang, slug }: { lang: Langue; slug: string }) {

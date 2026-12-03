@@ -2,13 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dico, lien, type Langue } from "../i18n";
 import { GUIDES } from "./FormationDevia";
+import { metaPage } from "@/lib/meta";
 
 // Titre et description de l onglet du navigateur, dans la langue de la page.
 export function metaGuide(lang: Langue, slug: string) {
   const i = GUIDES.indexOf(slug);
   if (i < 0) return {};
   const t = dico(lang).guides;
-  return { title: t["g" + i + "T"] + " - " + t.eyebrowGuide, description: t["g" + i + "I"] };
+  return metaPage(lang, "/apprentissage/formation-devia/" + slug, t["g" + i + "T"] + " - " + t.eyebrowGuide, t["g" + i + "I"]);
 }
 
 export default function Guide({ lang, slug }: { lang: Langue; slug: string }) {
