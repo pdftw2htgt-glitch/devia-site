@@ -128,15 +128,14 @@
     "persoCta": "Book a meeting",
     "faqTitre": "Your questions",
     "faq1Q": "Is the subscription compulsory?",
-    "faq1R": "No. Your licence is for life: you use DEVIA in the version available on the day you buy it, AI plan analyses included, with no time limit and with bug and security fixes. The maintenance subscription adds new features as new versions are released, plus extended support. Without maintenance, a paid upgrade moves you to a newer version whenever you choose.",
+    "faq1R": "No. Your licence is for life: you use DEVIA in the version available on the day you buy it, AI plan analyses included, with no time limit and with bug and security fixes. The maintenance subscription adds new features as new versions are released, plus extended support.",
     "faq2Q": "How do I receive my licence key?",
     "faq2R": "Create your DEVIA account on the website, then buy: the licence is attached to your account as soon as you pay, and your key is shown on screen. Then open the software with the same email and password.",
     "faq3Q": "Can I try before buying?",
     "faq3R": "DEVIA has no free trial. You can, however, go through every feature in detail on this site.",
     "faq4Q": "How many computers can I use it on?",
     "faq4R": "With the standard package, one licence key covers one company and one computer. With the bespoke package a licence still covers one computer, but several licences can sit under the same company account.",
-    "mentionTva": "Net prices: VAT not applicable, article 293 B of the French General Tax Code.",
-    "miseANiveau": "Without maintenance, move to a newer version whenever you like, with a one-off payment: €749 for the latest version, €549 for the previous one, €349 for older ones."
+    "mentionTva": "Net prices: VAT not applicable, article 293 B of the French General Tax Code."
   },
   "contact": {
     "h1": "Get in touch.",

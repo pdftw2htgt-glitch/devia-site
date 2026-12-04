@@ -128,15 +128,14 @@
     "persoCta": "Réserver un entretien",
     "faqTitre": "Vos questions",
     "faq1Q": "L'abonnement est-il obligatoire ?",
-    "faq1R": "Non. Votre licence est à vie : vous utilisez DEVIA dans la version du jour de votre achat, analyses de plans par IA comprises, sans limite de durée et avec les corrections de bugs et de sécurité. L'abonnement maintenance ajoute les nouvelles fonctionnalités au fil des versions, et le support étendu. Sans maintenance, une mise à niveau payante vous fait passer à une version plus récente quand vous le voulez.",
+    "faq1R": "Non. Votre licence est à vie : vous utilisez DEVIA dans la version du jour de votre achat, analyses de plans par IA comprises, sans limite de durée et avec les corrections de bugs et de sécurité. L'abonnement maintenance ajoute les nouvelles fonctionnalités au fil des versions, et le support étendu.",
     "faq2Q": "Comment recevoir ma clé de licence ?",
     "faq2R": "Créez votre compte DEVIA sur le site, puis achetez : la licence est rattachée à votre compte dès le paiement, et votre clé s'affiche à l'écran. Ouvrez ensuite le logiciel avec le même e-mail et le même mot de passe.",
     "faq3Q": "Puis-je tester avant d'acheter ?",
     "faq3R": "DEVIA ne propose pas de démo gratuite. Vous pouvez cependant explorer chaque fonctionnalité en détail sur le site officiel de DEVIA.",
     "faq4Q": "Combien d'ordinateurs puis-je utiliser ?",
     "faq4R": "En version standard, une clé de licence correspond à une entreprise et à un ordinateur. En formule personnalisée, une licence correspond toujours à un ordinateur, mais plusieurs licences peuvent être rattachées au compte de la même entreprise.",
-    "mentionTva": "Prix nets : TVA non applicable, art. 293 B du CGI.",
-    "miseANiveau": "Sans maintenance, passez à une version plus récente quand vous le souhaitez, en une fois : 749 € pour la dernière version, 549 € pour la précédente, 349 € pour les plus anciennes."
+    "mentionTva": "Prix nets : TVA non applicable, art. 293 B du CGI."
   },
   "contact": {
     "h1": "Contactez-nous.",

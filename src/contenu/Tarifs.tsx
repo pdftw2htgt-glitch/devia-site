@@ -76,7 +76,6 @@ export default function Tarifs({ lang }: { lang: Langue }) {
           </div>
         </div>
         <p className="max-w-5xl mx-auto px-6 mt-6 text-center text-sm text-slate-500">{t.mentionTva}</p>
-        <p className="max-w-3xl mx-auto px-6 mt-3 text-center text-sm text-slate-600">{t.miseANiveau}</p>
 
         <CalculateurRentabilite />
 
