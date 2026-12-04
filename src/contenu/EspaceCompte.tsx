@@ -6,6 +6,7 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 import AchatConnecte, { lancerPaiement } from "@/components/AchatConnecte";
 import { GUIDES } from "./FormationDevia";
+import { offresMiseANiveau } from "@/lib/miseANiveau";
 import { dico, lien, type Langue } from "../i18n";
 
 // Mon compte : un seul compte pour le site et le logiciel (meme base Supabase).
@@ -17,6 +18,7 @@ type Licence = {
   subscription_status: string;
   subscription_expires_at: string | null;
   stripe_customer_id: string | null;
+  max_version: string | null;
 };
 
 const URL_LOGICIEL = "https://app.devia-site.fr";
@@ -41,6 +43,7 @@ export default function EspaceCompte({ lang, achatOuvert }: { lang: Langue; acha
   const [mdp2, setMdp2] = useState("");
   const [licence, setLicence] = useState<Licence | null>(null);
   const [licenceLue, setLicenceLue] = useState(false);
+  const [versions, setVersions] = useState<string[]>([]);
   const suiteLancee = useRef(false);
 
   useEffect(() => {
@@ -53,6 +56,10 @@ export default function EspaceCompte({ lang, achatOuvert }: { lang: Langue; acha
     // la licence est relue un peu plus tard.
     if (params.get("maintenance") === "ok") {
       setInfo(t.maintenanceMerci);
+      setTimeout(() => setTour(1), 4000);
+    }
+    if (params.get("mise_a_niveau") === "ok") {
+      setInfo(t.majMerci);
       setTimeout(() => setTour(1), 4000);
     }
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); setPret(true); });
@@ -69,7 +76,7 @@ export default function EspaceCompte({ lang, achatOuvert }: { lang: Langue; acha
     let actif = true;
     supabase
       .from("licenses")
-      .select("license_key, subscription_status, subscription_expires_at, stripe_customer_id")
+      .select("license_key, subscription_status, subscription_expires_at, stripe_customer_id, max_version")
       .eq("user_id", session.user.id)
       .limit(1)
       .then(({ data }) => {
@@ -79,6 +86,21 @@ export default function EspaceCompte({ lang, achatOuvert }: { lang: Langue; acha
       });
     return () => { actif = false; };
   }, [session, tour]);
+
+  // Les versions publiees (lecture ouverte aux comptes connectes) : de quoi proposer une mise
+  // a niveau a une licence sans maintenance.
+  useEffect(() => {
+    if (session === null) { setVersions([]); return; }
+    let actif = true;
+    supabase
+      .from("app_versions")
+      .select("version")
+      .then(({ data }) => {
+        if (actif === false) return;
+        setVersions(data ? data.map((l) => String(l.version)) : []);
+      });
+    return () => { actif = false; };
+  }, [session]);
 
   // Arrive ici depuis un bouton d achat : une fois connecte, le paiement repart tout seul.
   useEffect(() => {
@@ -154,7 +176,7 @@ export default function EspaceCompte({ lang, achatOuvert }: { lang: Langue; acha
   };
 
   // Souscrire la maintenance ou ouvrir l espace client Stripe : le serveur verifie le compte.
-  const appelerStripe = async (route: string) => {
+  const appelerStripe = async (route: string, enPlus?: Record<string, string>) => {
     if (session === null) return;
     setErreur("");
     setInfo("");
@@ -163,7 +185,7 @@ export default function EspaceCompte({ lang, achatOuvert }: { lang: Langue; acha
       const r = await fetch(route, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
-        body: JSON.stringify({ lang: lang }),
+        body: JSON.stringify({ lang: lang, ...(enPlus || {}) }),
       });
       const j = await r.json();
       if (j.url) { window.location.href = j.url; return; }
@@ -329,6 +351,29 @@ export default function EspaceCompte({ lang, achatOuvert }: { lang: Langue; acha
                     ) : null}
                   </div>
                   <p className="text-xs text-slate-500">{t.maintenanceTexte}</p>
+                  {licence.max_version ? (
+                    <p className="text-sm text-slate-600">{t.versionLicence} : <span className="font-semibold">{licence.max_version}</span></p>
+                  ) : null}
+                  {(() => {
+                    // Mise a niveau : seulement sans maintenance, et si une version plus recente existe.
+                    const sansMaintenance = (licence.subscription_status === "active" || licence.subscription_status === "past_due") === false;
+                    const offres = offresMiseANiveau(versions, String(licence.max_version || ""));
+                    if ((achatOuvert && sansMaintenance && offres.length > 0) === false) return null;
+                    return (
+                      <div className="mt-4 border-t border-slate-200 pt-4 space-y-3">
+                        <h3 className="font-semibold text-slate-900">{t.majTitre}</h3>
+                        <p className="text-sm text-slate-600">{t.majTexte}</p>
+                        <div className="flex flex-wrap gap-3">
+                          {offres.map((o) => (
+                            <button key={o.version} type="button" onClick={() => appelerStripe("/api/mise-a-niveau", { version: o.version })} disabled={enCours}
+                              className={(o.derniere ? "bg-amber-500 text-white hover:bg-amber-600" : "border border-slate-300 text-slate-700 hover:bg-slate-50") + " px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors disabled:opacity-60"}>
+                              {t.majBouton} {o.version} - {lang === "en" ? "€" + o.prix : o.prix + " €"}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
               ) : null}
               {licenceLue && licence === null ? (

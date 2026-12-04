@@ -128,14 +128,15 @@
     "persoCta": "Book a meeting",
     "faqTitre": "Your questions",
     "faq1Q": "Is the subscription compulsory?",
-    "faq1R": "No. Your licence is for life: you use DEVIA in the version available on the day you buy it, AI plan analyses included, with no time limit and with bug and security fixes. The maintenance subscription adds new features as new versions are released, plus extended support.",
+    "faq1R": "No. Your licence is for life: you use DEVIA in the version available on the day you buy it, AI plan analyses included, with no time limit and with bug and security fixes. The maintenance subscription adds new features as new versions are released, plus extended support. Without maintenance, a paid upgrade moves you to a newer version whenever you choose.",
     "faq2Q": "How do I receive my licence key?",
     "faq2R": "Create your DEVIA account on the website, then buy: the licence is attached to your account as soon as you pay, and your key is shown on screen. Then open the software with the same email and password.",
     "faq3Q": "Can I try before buying?",
     "faq3R": "DEVIA has no free trial. You can, however, go through every feature in detail on this site.",
     "faq4Q": "How many computers can I use it on?",
     "faq4R": "With the standard package, one licence key covers one company and one computer. With the bespoke package a licence still covers one computer, but several licences can sit under the same company account.",
-    "mentionTva": "Net prices: VAT not applicable, article 293 B of the French General Tax Code."
+    "mentionTva": "Net prices: VAT not applicable, article 293 B of the French General Tax Code.",
+    "miseANiveau": "Without maintenance, move to a newer version whenever you like, with a one-off payment: €749 for the latest version, €549 for the previous one, €349 for older ones."
   },
   "contact": {
     "h1": "Get in touch.",
@@ -682,9 +683,9 @@
     "c1D2": "The Publisher makes its best efforts to keep the service available, without guaranteeing uninterrupted access; the service may be suspended for maintenance or updates.",
     "c2T": "Article 3 - Price and payment",
     "c2D": "The standard installation starts at €3,500 excluding options, as a one-off payment made online by card when ordering (payment processed by Stripe). Custom plans are quoted individually after a call. Prices are net: VAT not applicable under article 293 B of the French General Tax Code.",
-    "c2D2": "The optional maintenance subscription is €150 per month (€300 per month for the custom plan), paid monthly by card, with no commitment, cancellable at any time with effect at the end of the current month. Any late payment automatically incurs, without prior reminder, penalties at the European Central Bank's most recent refinancing rate plus 10 percentage points, together with a fixed €40 recovery fee (articles L441-10 and D441-5 of the French Commercial Code). No discount is given for early payment.",
+    "c2D2": "The optional maintenance subscription is €150 per month (€300 per month for the custom plan), paid monthly by card, with no commitment, cancellable at any time with effect at the end of the current month. Any late payment automatically incurs, without prior reminder, penalties at the European Central Bank's most recent refinancing rate plus 10 percentage points, together with a fixed €40 recovery fee (articles L441-10 and D441-5 of the French Commercial Code). No discount is given for early payment. Without maintenance, the Customer may buy an upgrade to a more recent version as a one-off payment: €749 for the latest version released, €549 for the previous one, €349 for older ones; the version bought is kept with no time limit.",
     "c3T": "Article 4 - Licence",
-    "c3D": "The Customer receives a non-exclusive, non-transferable licence to use the service for the internal needs of its business, with no time limit. It gives access to DEVIA in the version available on the day of purchase, including AI plan analyses within the limits of article 2, and to the bug and security fixes released afterwards. New features released after the purchase are reserved for customers whose maintenance subscription is active; features obtained during maintenance remain available after it is cancelled. Third-party services DEVIA relies on (AI model, public address, snow, wind and seismic data) may be replaced by an equivalent when their provider changes or discontinues them. The licence key may not be shared or resold.",
+    "c3D": "The Customer receives a non-exclusive, non-transferable licence to use the service for the internal needs of its business, with no time limit. It gives access to DEVIA in the version available on the day of purchase, including AI plan analyses within the limits of article 2, and to the bug and security fixes released afterwards. New features released after the purchase are reserved for customers whose maintenance subscription is active or who buy an upgrade (article 3); features obtained during maintenance remain available after it is cancelled. Third-party services DEVIA relies on (AI model, public address, snow, wind and seismic data) may be replaced by an equivalent when their provider changes or discontinues them. The licence key may not be shared or resold.",
     "c4T": "Article 5 - Firm order, delivery, refunds and cancellation",
     "c4D": "As DEVIA is reserved for professionals acting for the needs of their business, the right of withdrawal under the French Consumer Code does not apply. The order is firm upon payment. Delivery: the licence is attached to the Customer's account and its key is shown as soon as payment is made; nothing is shipped.",
     "c5T": "Article 6 - Liability",
@@ -798,7 +799,12 @@
     "fermerOui": "Yes, close my account",
     "fermerNon": "Cancel",
     "fermerEnvoye": "Request recorded. Your account will be closed and your data deleted within 30 days. To cancel, write to us from the Contact page.",
-    "fermerErreur": "The request could not be sent. Try again, or write to us from the Contact page."
+    "fermerErreur": "The request could not be sent. Try again, or write to us from the Contact page.",
+    "versionLicence": "Your licence version",
+    "majTitre": "Upgrade",
+    "majTexte": "A newer version of DEVIA is out. Without maintenance, you can move to it with a one-off payment; the version you buy is yours to keep.",
+    "majBouton": "Move to version",
+    "majMerci": "Thank you. Your upgrade is being applied: the new version will show here in a few seconds, then in the software the next time it loads."
   },
   "cgu": {
     "titre": "Terms of Use",

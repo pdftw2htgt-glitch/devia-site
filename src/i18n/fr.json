@@ -128,14 +128,15 @@
     "persoCta": "Réserver un entretien",
     "faqTitre": "Vos questions",
     "faq1Q": "L'abonnement est-il obligatoire ?",
-    "faq1R": "Non. Votre licence est à vie : vous utilisez DEVIA dans la version du jour de votre achat, analyses de plans par IA comprises, sans limite de durée et avec les corrections de bugs et de sécurité. L'abonnement maintenance ajoute les nouvelles fonctionnalités au fil des versions, et le support étendu.",
+    "faq1R": "Non. Votre licence est à vie : vous utilisez DEVIA dans la version du jour de votre achat, analyses de plans par IA comprises, sans limite de durée et avec les corrections de bugs et de sécurité. L'abonnement maintenance ajoute les nouvelles fonctionnalités au fil des versions, et le support étendu. Sans maintenance, une mise à niveau payante vous fait passer à une version plus récente quand vous le voulez.",
     "faq2Q": "Comment recevoir ma clé de licence ?",
     "faq2R": "Créez votre compte DEVIA sur le site, puis achetez : la licence est rattachée à votre compte dès le paiement, et votre clé s'affiche à l'écran. Ouvrez ensuite le logiciel avec le même e-mail et le même mot de passe.",
     "faq3Q": "Puis-je tester avant d'acheter ?",
     "faq3R": "DEVIA ne propose pas de démo gratuite. Vous pouvez cependant explorer chaque fonctionnalité en détail sur le site officiel de DEVIA.",
     "faq4Q": "Combien d'ordinateurs puis-je utiliser ?",
     "faq4R": "En version standard, une clé de licence correspond à une entreprise et à un ordinateur. En formule personnalisée, une licence correspond toujours à un ordinateur, mais plusieurs licences peuvent être rattachées au compte de la même entreprise.",
-    "mentionTva": "Prix nets : TVA non applicable, art. 293 B du CGI."
+    "mentionTva": "Prix nets : TVA non applicable, art. 293 B du CGI.",
+    "miseANiveau": "Sans maintenance, passez à une version plus récente quand vous le souhaitez, en une fois : 749 € pour la dernière version, 549 € pour la précédente, 349 € pour les plus anciennes."
   },
   "contact": {
     "h1": "Contactez-nous.",
@@ -682,9 +683,9 @@
     "c1D2": "L'Éditeur fait ses meilleurs efforts pour assurer la disponibilité du service, sans garantir un accès ininterrompu ; le service peut être suspendu pour maintenance ou mise à jour.",
     "c2T": "Article 3 - Prix et paiement",
     "c2D": "Le prix de l'installation standard débute à 3 500 € hors options, en paiement unique, réglé en ligne par carte bancaire à la commande (paiement traité par Stripe). Les formules personnalisées font l'objet d'un devis spécifique établi lors d'un entretien. Prix nets : TVA non applicable, art. 293 B du CGI.",
-    "c2D2": "L'abonnement maintenance optionnel est de 150 € par mois (300 € par mois pour la formule personnalisée), réglé chaque mois par carte bancaire, sans engagement, résiliable à tout moment avec effet à la fin du mois en cours. Tout retard de paiement entraîne de plein droit, sans rappel préalable, des pénalités au taux appliqué par la Banque centrale européenne à son opération de refinancement la plus récente majoré de 10 points, ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40 € (articles L441-10 et D441-5 du Code de commerce). Aucun escompte n'est accordé pour paiement anticipé.",
+    "c2D2": "L'abonnement maintenance optionnel est de 150 € par mois (300 € par mois pour la formule personnalisée), réglé chaque mois par carte bancaire, sans engagement, résiliable à tout moment avec effet à la fin du mois en cours. Tout retard de paiement entraîne de plein droit, sans rappel préalable, des pénalités au taux appliqué par la Banque centrale européenne à son opération de refinancement la plus récente majoré de 10 points, ainsi qu'une indemnité forfaitaire pour frais de recouvrement de 40 € (articles L441-10 et D441-5 du Code de commerce). Aucun escompte n'est accordé pour paiement anticipé. Sans maintenance, le Client peut acheter une mise à niveau vers une version plus récente, en paiement unique : 749 € pour la dernière version publiée, 549 € pour la précédente, 349 € pour les plus anciennes ; la version achetée lui est acquise sans limite de durée.",
     "c3T": "Article 4 - Licence",
-    "c3D": "Le Client bénéficie d'une licence d'utilisation non exclusive et non transférable, pour les besoins internes de son entreprise, sans limite de durée. Elle donne accès à DEVIA dans la version en vigueur le jour de l'achat, analyses de plans par intelligence artificielle comprises dans les limites de l'article 2, ainsi qu'aux corrections d'anomalies et de sécurité publiées ensuite. Les nouvelles fonctionnalités publiées après l'achat sont réservées aux clients dont l'abonnement maintenance est en cours ; celles obtenues pendant la maintenance restent acquises après sa résiliation. Les services tiers dont DEVIA dépend (modèle d'intelligence artificielle, données publiques d'adresses, de neige, de vent et de séisme) peuvent être remplacés par un équivalent lorsque leur fournisseur les modifie ou les arrête. La clé de licence ne peut être ni partagée ni revendue.",
+    "c3D": "Le Client bénéficie d'une licence d'utilisation non exclusive et non transférable, pour les besoins internes de son entreprise, sans limite de durée. Elle donne accès à DEVIA dans la version en vigueur le jour de l'achat, analyses de plans par intelligence artificielle comprises dans les limites de l'article 2, ainsi qu'aux corrections d'anomalies et de sécurité publiées ensuite. Les nouvelles fonctionnalités publiées après l'achat sont réservées aux clients dont l'abonnement maintenance est en cours ou qui achètent une mise à niveau (article 3) ; celles obtenues pendant la maintenance restent acquises après sa résiliation. Les services tiers dont DEVIA dépend (modèle d'intelligence artificielle, données publiques d'adresses, de neige, de vent et de séisme) peuvent être remplacés par un équivalent lorsque leur fournisseur les modifie ou les arrête. La clé de licence ne peut être ni partagée ni revendue.",
     "c4T": "Article 5 - Commande ferme, livraison, remboursement et annulation",
     "c4D": "DEVIA étant réservé aux professionnels agissant pour les besoins de leur activité, le droit de rétractation prévu par le Code de la consommation ne s'applique pas. La commande est ferme dès le paiement. Livraison : la licence est rattachée au compte du Client et sa clé est affichée dès le paiement ; aucun produit n'est expédié.",
     "c5T": "Article 6 - Responsabilité",
@@ -797,7 +798,12 @@
     "fermerOui": "Oui, fermer mon compte",
     "fermerNon": "Annuler",
     "fermerEnvoye": "Demande enregistrée. Votre compte sera fermé et vos données supprimées sous 30 jours. Pour l'annuler, écrivez-nous depuis la page Contact.",
-    "fermerErreur": "La demande n'a pas pu être envoyée. Réessayez, ou écrivez-nous depuis la page Contact."
+    "fermerErreur": "La demande n'a pas pu être envoyée. Réessayez, ou écrivez-nous depuis la page Contact.",
+    "versionLicence": "Version de votre licence",
+    "majTitre": "Mise à niveau",
+    "majTexte": "Une version plus récente de DEVIA est sortie. Sans maintenance, vous pouvez y passer en une fois ; la version achetée vous reste acquise.",
+    "majBouton": "Passer à la version",
+    "majMerci": "Merci. Votre mise à niveau est en cours : la nouvelle version apparaîtra ici dans quelques secondes, puis dans le logiciel à son prochain chargement."
   },
   "cgu": {
     "titre": "Conditions générales d'utilisation",

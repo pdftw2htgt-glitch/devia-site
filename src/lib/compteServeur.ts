@@ -33,12 +33,13 @@ export type LicenceServeur = {
   subscription_status: string;
   stripe_customer_id: string | null;
   stripe_subscription_id: string | null;
+  max_version: string | null;
 };
 
 export async function licenceDuCompte(sb: SupabaseClient, idCompte: string): Promise<LicenceServeur | null> {
   const r = await sb
     .from("licenses")
-    .select("id, subscription_status, stripe_customer_id, stripe_subscription_id")
+    .select("id, subscription_status, stripe_customer_id, stripe_subscription_id, max_version")
     .eq("user_id", idCompte)
     .limit(1);
   if (r.error || r.data === null || r.data.length === 0) return null;

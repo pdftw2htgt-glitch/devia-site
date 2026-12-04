@@ -105,6 +105,40 @@ async function majMaintenance(sb: SupabaseClient, sub: Stripe.Subscription): Pro
   return statut + " sur " + n + " licence(s)";
 }
 
+// MISE A NIVEAU PAYEE (Mathis, 04/12) : la licence prend la version achetee (jamais en
+// arriere), et la vente est journalisee dans mises_a_niveau pour DEVIA Stats. Stripe peut
+// renvoyer le meme evenement : la session deja journalisee n est pas comptee deux fois.
+async function appliquerMiseANiveau(sb: SupabaseClient, session: Stripe.Checkout.Session): Promise<string> {
+  const md = session.metadata || {};
+  const version = String(md.version || "");
+  const idLicence = String(md.licence_id || "");
+  if (version === "" || UUID.test(idLicence) === false) return "metadonnees incompletes";
+  const deja = await sb.from("mises_a_niveau").select("id").eq("stripe_session_id", session.id).limit(1);
+  if (deja.error === null && deja.data && deja.data.length > 0) return "deja traitee";
+  const lic = await sb.from("licenses").select("id, max_version").eq("id", idLicence).maybeSingle();
+  if (lic.error || lic.data === null) return "licence introuvable";
+  const avant = String(lic.data.max_version || "");
+  if (versionPlusRecente(version, avant)) {
+    const u = await sb.from("licenses").update({ max_version: version, updated_at: new Date().toISOString() }).eq("id", idLicence);
+    if (u.error) throw new Error("mise a niveau, licence " + idLicence + " : " + u.error.message);
+  }
+  const idCompte = String(md.user_id || "");
+  const prix = (typeof session.amount_total === "number") ? session.amount_total / 100 : null;
+  const ins = await sb.from("mises_a_niveau").insert({
+    licence_id: idLicence,
+    user_id: UUID.test(idCompte) ? idCompte : null,
+    version_avant: avant,
+    version_apres: version,
+    prix_eur: prix,
+    stripe_session_id: session.id,
+  });
+  // La licence passe avant la statistique : sans la table (SQL pas encore lance), la mise a
+  // niveau est quand meme livree.
+  if (ins.error) console.error("[DEVIA] mise a niveau, journal :", ins.error.message);
+  console.log("[DEVIA] mise a niveau licence " + idLicence + " : " + avant + " -> " + version);
+  return avant + " -> " + version;
+}
+
 export async function POST(req: Request) {
   const cleStripe = process.env.STRIPE_SECRET_KEY || "";
   const secretWebhook = process.env.STRIPE_WEBHOOK_SECRET || "";
@@ -157,6 +191,20 @@ export async function POST(req: Request) {
     // Un lien de paiement ou un autre produit ne fabrique plus de licence.
     const typeSession = session.metadata ? session.metadata.type : undefined;
     const idRef = typeof session.client_reference_id === "string" ? session.client_reference_id : "";
+    // Mise a niveau payee : elle ne cree pas de licence, elle fait monter celle du compte.
+    if (session.mode === "payment" && typeSession === "mise_a_niveau") {
+      const regleN = session.payment_status === "paid" || session.payment_status === "no_payment_required";
+      if (regleN === false) return NextResponse.json({ recu: true });
+      const sbN = createClient(urlSupa, cleService, { auth: { persistSession: false } });
+      try {
+        const resultatN = await appliquerMiseANiveau(sbN, session);
+        return NextResponse.json({ recu: true, mise_a_niveau: resultatN });
+      } catch (eN) {
+        // 500 : Stripe renverra l evenement, la licence sera mise a jour au passage suivant.
+        console.error("[DEVIA]", eN instanceof Error ? eN.message : eN);
+        return NextResponse.json({ error: "mise a niveau non appliquee" }, { status: 500 });
+      }
+    }
     const sessionLicence = session.mode === "payment" &&
       (typeSession === "licence" || (typeSession === undefined && UUID.test(idRef)));
     if (sessionLicence === false) {
